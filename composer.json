@@ -1,0 +1,84 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "zaki/laravel-working-calendar",
+    "description": "Detect public holidays and country-specific weekends, then calculate previous, next, and offset working days in Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "calendar",
+        "holiday",
+        "public-holidays",
+        "national-holidays",
+        "working-day",
+        "business-day",
+        "weekend"
+    ],
+    "authors": [
+        {
+            "name": "Mohamed Zaki Pharaon",
+            "role": "Developer",
+            "email": "zaki@zakipharaon.com",
+            "homepage": "https://big-dash.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/config": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "nesbot/carbon": "^2.72 || ^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.2"
+    },
+    "suggest": {
+        "azuyalabs/yasumi": "Provides an optional offline holiday fallback for Yasumi-supported countries."
+    },
+    "autoload": {
+        "psr-4": {
+            "Zaki\\WorkingCalendar\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zaki\\WorkingCalendar\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zaki\\WorkingCalendar\\WorkingCalendarServiceProvider"
+            ],
+            "aliases": {
+                "WorkingCalendar": "Zaki\\WorkingCalendar\\Facades\\WorkingCalendar"
+            }
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "scripts": {
+        "validate": "@composer validate --strict",
+        "lint": "@php tools/lint.php",
+        "test": "@php vendor/bin/phpunit",
+        "check": [
+            "@validate",
+            "@lint",
+            "@test"
+        ]
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/tests",
+            "/tools",
+            "/phpunit.xml.dist",
+            "/CONTRIBUTING.md",
+            "/RELEASING.md"
+        ]
+    }
+}
