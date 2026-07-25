@@ -25,8 +25,7 @@ final class WorkingCalendar
         private readonly HolidayProvider $holidayProvider,
         private readonly WeekendResolver $weekendResolver,
         private readonly ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     public function today(
         ?string $countryCode = null,
@@ -237,7 +236,7 @@ final class WorkingCalendar
     ): array {
         $countryCode = $this->normalizeCountry($countryCode);
         $subdivision = $this->normalizeSubdivision($subdivision);
-        $memoKey = "{$countryCode}:".($subdivision ?? 'global').":{$year}";
+        $memoKey = "{$countryCode}:" . ($subdivision ?? 'global') . ":{$year}";
 
         if (array_key_exists($memoKey, $this->holidayMemo)) {
             return $this->holidayMemo[$memoKey];
@@ -256,14 +255,15 @@ final class WorkingCalendar
         $unique = [];
 
         foreach ($holidays as $holiday) {
-            $key = $holiday->date->toDateString().'|'.$holiday->name;
+            $key = $holiday->date->toDateString() . '|' . $holiday->name;
             $unique[$key] = $holiday;
         }
 
         usort(
             $unique,
-            static fn (Holiday $left, Holiday $right): int =>
-                $left->date->compare($right->date)
+            static fn(Holiday $left, Holiday $right): int =>
+            $left->date <=> $right->date
+
         );
 
         return $this->holidayMemo[$memoKey] = array_values($unique);
@@ -279,7 +279,7 @@ final class WorkingCalendar
     ): array {
         return array_values(array_filter(
             $this->holidaysForYear($date->year, $countryCode, $subdivision),
-            static fn (Holiday $holiday): bool => $holiday->date->isSameDay($date)
+            static fn(Holiday $holiday): bool => $holiday->date->isSameDay($date)
         ));
     }
 
